@@ -44,7 +44,7 @@ services:
   # proxy (Nginx Proxy Manager) lives on — set NPM_NETWORK in .env to its
   # name. Publishes no port; reach it as http://congiuntura-agent:80.
   congiuntura-agent:
-    image: paluigi/congiuntura-agent:0.1.0
+    image: paluigi/congiuntura-agent:0.1.1
     container_name: congiuntura-agent
     restart: unless-stopped
     profiles:
