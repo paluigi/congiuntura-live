@@ -273,7 +273,7 @@ authorization is enabled.
 
 The `agent` Compose profile adds the
 [congiuntura-agent](https://github.com/paluigi-moltis/congiuntura-agent) static
-bundle (`paluigi/congiuntura-agent:0.1.1`, multi-arch) as an nginx container to
+bundle (`paluigi/congiuntura-agent:0.1.2`, multi-arch) as an nginx container to
 this stack. It publishes no port: it joins the Docker network your reverse proxy
 (Nginx Proxy Manager) already uses to reach the app, and the proxy forwards to
 `congiuntura-agent:80`. In `.env`:
@@ -473,8 +473,10 @@ MIT © Luigi Palumbo
   browser-run agent networks, backed by a dedicated read-only Mongo user via
   `AGENT_MONGODB_URL`. Compose now pins `0.8.0` and gains an optional
   `congiuntura-agent` service behind the `agent` profile (static bundle,
-  attached to the existing `NPM_NETWORK`; pinned to `0.1.0` at first, then to
-  `paluigi/congiuntura-agent:0.1.1`, which fixes the dashboard's MCP handshake).
+  attached to the existing `NPM_NETWORK`). The bundle image was pinned to
+  `0.1.0` at first, then to `0.1.1` (fixes the dashboard's MCP handshake) and
+  `0.1.2` (serves the runtime's `.mjs` modules as JavaScript, without which the
+  assistant cannot load).
 - **0.7.0**: Added **DG EcoFin** (European Commission — BCS press releases and
   Flash consumer surveys) as 7th monitored source, attributed to the
   **Euro area**. Geo-area attribution moved from the hardcoded
