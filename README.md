@@ -103,7 +103,7 @@ docker compose up -d
 
 - **Web interface:** http://localhost:8000
 - **MongoDB:** reachable as `mongo:27017` inside the compose network (not published to the host; data persisted to named volume)
-- **congiuntura-agent** (optional): the static agent bundle runs in this stack behind
+- **Congiuntura Agent** (optional; the `congiuntura-agent` service): the static agent bundle runs in this stack behind
   the `agent` profile — see [Serving the agent bundle](#serving-the-agent-bundle-optional)
 
 ### 4. Verify
@@ -232,7 +232,7 @@ GROQ_API_KEY=your-groq-key-here
 
 The app exposes a **read-only MCP (Model Context Protocol) server** at `/mcp`
 (JSON-RPC 2.0, Streamable HTTP) so browser-run agent networks — e.g. the
-agentic sibling site [congiuntura-agent](https://github.com/paluigi-moltis/congiuntura-agent) —
+agentic sibling site [Congiuntura Agent](https://github.com/paluigi-moltis/congiuntura-agent) —
 can ground answers in live data. Six tools:
 
 | Tool | Purpose |
@@ -272,8 +272,8 @@ authorization is enabled.
 ### Serving the agent bundle (optional)
 
 The `agent` Compose profile adds the
-[congiuntura-agent](https://github.com/paluigi-moltis/congiuntura-agent) static
-bundle (`paluigi/congiuntura-agent:0.1.2`, multi-arch) as an nginx container to
+[Congiuntura Agent](https://github.com/paluigi-moltis/congiuntura-agent) static
+bundle (`paluigi/congiuntura-agent:0.1.3`, multi-arch) as an nginx container to
 this stack. It publishes no port: it joins the Docker network your reverse proxy
 (Nginx Proxy Manager) already uses to reach the app, and the proxy forwards to
 `congiuntura-agent:80`. In `.env`:
@@ -476,7 +476,8 @@ MIT © Luigi Palumbo
   attached to the existing `NPM_NETWORK`). The bundle image was pinned to
   `0.1.0` at first, then to `0.1.1` (fixes the dashboard's MCP handshake) and
   `0.1.2` (serves the runtime's `.mjs` modules as JavaScript, without which the
-  assistant cannot load).
+  assistant cannot load) and `0.1.3` (renames the product to Congiuntura Agent;
+  assistant-first page with a new model settings panel).
 - **0.7.0**: Added **DG EcoFin** (European Commission — BCS press releases and
   Flash consumer surveys) as 7th monitored source, attributed to the
   **Euro area**. Geo-area attribution moved from the hardcoded
